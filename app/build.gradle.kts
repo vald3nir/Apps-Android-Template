@@ -17,6 +17,7 @@ plugins {
 
 android {
     namespace = "com.vald3nir.projectbase"
+    val parameters = AppEnvironmentParameters.from(envFilePath = "/home/vald3nir/Documentos/GitHub/environments/app-template/param.env")
     defaultConfig {
         applicationId = namespace
         versionCode = 1
@@ -25,7 +26,6 @@ android {
         buildConfigField("boolean", "ENABLE_API_MOCK", false.toString())
         buildConfigField("String", "BASE_API", "\"http://192.168.1.0:5000/api/\"")
     }
-    val parameters = AppEnvironmentParameters.from(envFilePath = "/home/vald3nir/Documentos/GitHub/environments/projectbase/param.env")
     setupSigningConfigs(parameters = parameters)
     buildTypes.configureEach {
         extensions.configure<CrashlyticsExtension> {
